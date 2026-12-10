@@ -114,3 +114,5 @@ docker/                  entrypoint.sh + drizzle.config.ts for self-hosting
 
 `Esc` deselect · `Ctrl/Cmd +` / `Ctrl/Cmd -` zoom · `Ctrl/Cmd C` copies straight into the Clip
 stack · `Ctrl/Cmd + Enter` sends the Study AI question.
+
+<!-- Trigger Vercel deployment -->
