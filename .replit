@@ -1,0 +1,36 @@
+# Replit config for Paperline (Next.js 16 + Drizzle + Replit Postgres)
+# Editor run:      npm run dev        (port 3000, hot reload)
+# Deployment run:  see [deployment] below
+
+run = "npm run dev"
+entrypoint = "README.md"
+modules = ["nodejs-22:v3-4-1845-g9468080"]
+ports = [3000]
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+
+[env]
+NODE_ENV = "development"
+NEXT_TELEMETRY_DISABLED = "1"
+NEXT_PUBLIC_PORT = "3000"
+
+[nix]
+channel = "stable-24_11"
+
+[packager]
+language = "nodejs"
+
+[languages.typescript]
+pattern = "**/*.ts"
+
+[languages.typescript.languageServer]
+start = [
+  "node_modules/.bin/typescript-language-server",
+  "--stdio",
+]
+
+[deployment]
+run = ["sh", "-c", "bash scripts/replit-setup.sh && npm run start"]
+build = ["sh", "-c", "npm ci --no-audit --no-fund && npx drizzle-kit push --force --config docker/drizzle.config.ts && npm run build"]
+deploymentTarget = "autoscale"
+ignorePorts = false
